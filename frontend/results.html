@@ -1,0 +1,53 @@
+<!-- Updated results.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Consolidated Marks Memo</title>
+</head>
+<body>
+    <h1>Consolidated Marks Memo</h1>
+    <p><strong>Roll Number:</strong> <span id="rollNumber"></span></p>
+    <h3>Subjects:</h3>
+    <table border="1">
+        <thead>
+            <tr>
+                <th>Subject Code</th>
+                <th>Subject Name</th>
+                <th>Grade</th>
+                <th>Internals</th>
+                <th>Credits</th>
+            </tr>
+        </thead>
+        <tbody id="resultsTable"></tbody>
+    </table>
+    <script>
+        document.addEventListener("DOMContentLoaded", async function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const regNumber = urlParams.get("reg");
+            document.getElementById("rollNumber").textContent = regNumber;
+
+            if (!regNumber) return;
+
+            try {
+                const response = await fetch(http://localhost:5000/api/subjects?reg=${regNumber});
+                const data = await response.json();
+                
+                const tableBody = document.getElementById("resultsTable");
+                tableBody.innerHTML = data.map(subject => `
+                    <tr>
+                        <td>${subject.sub_code}</td>
+                        <td>${subject.sub_name}</td>
+                        <td>${subject.result_grade}</td>
+                        <td>${subject.internals}</td>
+                        <td>${subject.credits}</td>
+                    </tr>
+                `).join('');
+            } catch (error) {
+                console.error("Error fetching results:", error);
+            }
+        });
+    </script>
+</body>
+</html>

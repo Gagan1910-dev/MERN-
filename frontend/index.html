@@ -1,0 +1,23 @@
+<!-- Updated index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Results Portal</title>
+</head>
+<body>
+    <h2>Results Portal</h2>
+    <form id="resultsForm">
+        <input type="text" name="regNumber" placeholder="Registration Number" required><br>
+        <button type="submit">Submit</button>
+    </form>
+    <script>
+        document.getElementById('resultsForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+            const regNumber = event.target.regNumber.value;
+            window.location.href = results.html?reg=${encodeURIComponent(regNumber)};
+        });
+    </script>
+</body>
+</html>
